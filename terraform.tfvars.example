@@ -1,0 +1,69 @@
+# Copy this file to terraform.tfvars and customize the values
+
+# AWS Configuration
+aws_region = "ap-south-1"
+
+# Project Configuration
+project_name = "cicd-health-dashboard"
+environment  = "dev"
+
+# VPC Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# Subnet Configuration (supports multiple subnets)
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.10.0/24", "10.0.20.0/24"]
+
+# NAT Gateway Configuration
+enable_nat_gateway = false  # Set to true if you need private subnet internet access
+
+# Security Group Configuration
+ssh_allowed_cidrs   = ["0.0.0.0/0"]  # Restrict this for production
+http_allowed_cidrs  = ["0.0.0.0/0"]  # Restrict this for production
+https_allowed_cidrs = ["0.0.0.0/0"]  # Restrict this for production
+
+# EC2 Configuration
+ami_id        = ""  # Leave empty to use latest Ubuntu 22.04 LTS
+instance_type = "t3.micro"
+
+# Key Pair Configuration
+# Option 1: Create a new key pair
+create_key_pair = true
+public_key      = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC... your-public-key-here"
+
+# Option 2: Use existing key pair
+# create_key_pair    = false
+# existing_key_name  = "your-existing-key-name"
+
+# Storage Configuration
+root_volume_type     = "gp3"
+root_volume_size     = 20
+encrypt_root_volume  = true
+
+# Additional EBS Volumes (optional)
+additional_ebs_volumes = [
+  # {
+  #   device_name           = "/dev/sdf"
+  #   volume_type           = "gp3"
+  #   volume_size           = 50
+  #   encrypted             = true
+  #   delete_on_termination = true
+  # }
+]
+
+# Monitoring Configuration
+enable_monitoring = false
+enforce_imdsv2    = true
+
+# Load Balancer Configuration (optional)
+enable_load_balancer = false  # Set to true if you want ALB for high availability
+
+# Application Configuration
+github_repo  = "your-username/your-repo"  # Optional: format username/repo
+github_token = ""  # Optional: GitHub personal access token for private repos
+
+# SSL Configuration (optional)
+ssl_certificate_arn = ""  # ARN of your SSL certificate for HTTPS
+
+# User Data (leave empty to use automatic deployment script)
+user_data = ""
